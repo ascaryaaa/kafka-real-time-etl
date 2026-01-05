@@ -1,0 +1,18 @@
+{
+  "projects": [
+    {
+      "id": "fraud-detection",
+      "name": "Fraud Detection Team",
+      "description": "Real-time fraud detection pipeline",
+      "allowedRekenings": ["A", "B"],
+      "enabled": true,
+      "createdAt": "2024-01-01T00:00:00Z"
+    }
+  ],
+  "globalSettings": {
+    "kafkaTopic": "source-mutations",
+    "consumerGroup": "auto-pipeline-consumer",
+    "batchSize": 100,
+    "processingTimeout": 5000
+  }
+}

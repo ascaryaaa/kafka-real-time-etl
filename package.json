@@ -1,0 +1,24 @@
+{
+  "name": "bank-auto-pipeline-mvp",
+  "version": "1.0.0",
+  "description": "MVP Real-time Auto-Onboarding Data Pipeline System",
+  "main": "index.js",
+  "scripts": {
+    "dev:source": "cd source-dashboard && npm run dev",
+    "dev:destination": "cd destination-dashboard && npm run dev", 
+    "dev:consumer": "cd kafka-consumer && npm run dev",
+    "dev:all": "concurrently --names \"SOURCE,DEST,CONSUMER\" --prefix-colors \"blue,green,yellow\" \"npm run dev:source\" \"npm run dev:destination\" \"npm run dev:consumer\"",
+    "setup": "npm run setup:source && npm run setup:destination && npm run setup:consumer",
+    "setup:source": "cd source-dashboard && npm install",
+    "setup:destination": "cd destination-dashboard && npm install", 
+    "setup:consumer": "cd kafka-consumer && npm install",
+    "kafka:up": "docker-compose up -d",
+    "kafka:down": "docker-compose down",
+    "kafka:logs": "docker-compose logs -f kafka",
+    "test:health": "curl http://localhost:3003/health",
+    "clean": "rm -rf data/*.db && rm -rf */node_modules && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
